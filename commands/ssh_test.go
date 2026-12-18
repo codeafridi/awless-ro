@@ -270,10 +270,17 @@ func TestNoGuessUserHintNamesTheThroughHop(t *testing.T) {
 		resource(cloud.Instance, "i-bastion", p.Name, "bastion", p.PublicIP, "198.51.100.10", p.State, "running"),
 		resource(cloud.Instance, "i-db", p.Name, "db", p.PrivateIP, "192.0.2.20", p.State, "running"),
 	)
-	_, _, err := resolveTargets(sshOptions{through: "bastion", noGuessUser: true}, g, "db")
-	want := "cannot tell the login user of bastion from its image and guessing is disabled (--no-guess-user); give the user explicitly: awless-ro ssh db --through USER@bastion (candidates: ec2-user, ubuntu, centos, core, bitnami, admin, root)"
-	if err == nil || err.Error() != want {
-		t.Fatalf("got %v, want %q", err, want)
+	tcases := []struct {
+		through, want string
+	}{
+		{"bastion", "cannot tell the login user of bastion from its image and guessing is disabled (--no-guess-user); give the user explicitly: awless-ro ssh db --through USER@bastion (candidates: ec2-user, ubuntu, centos, core, bitnami, admin, root)"},
+		{"ec2-user@bastion", "cannot tell the login user of db from its image and guessing is disabled (--no-guess-user); give the user explicitly: awless-ro ssh USER@db --through ec2-user@bastion (candidates: ec2-user, ubuntu, centos, core, bitnami, admin, root)"},
+	}
+	for _, tc := range tcases {
+		_, _, err := resolveTargets(sshOptions{through: tc.through, noGuessUser: true}, g, "db")
+		if err == nil || err.Error() != tc.want {
+			t.Errorf("--through %s: got %v, want %q", tc.through, err, tc.want)
+		}
 	}
 }
 

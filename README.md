@@ -444,8 +444,8 @@ announced on stderr (`trying user ubuntu...`), and a hint to give the user with
 auth log, so once you know the user, pass it as `USER@`, especially on hosts behind
 fail2ban. `--no-guess-user` turns the fallback off: only a `USER@` or an image-derived
 user is tried, and without one the command fails before opening a connection.
-`--print-cli` / `--print-config` say which user they guessed and never open
-a connection.
+`--print-cli` / `--print-config` say which user they guessed (with `--no-guess-user`
+they fail the same way instead of guessing) and never open a connection.
 
 **Aliases.** Reference a resource by its `Name` tag anywhere an id is accepted.
 
