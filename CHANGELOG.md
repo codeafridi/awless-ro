@@ -5,6 +5,10 @@
 ### Added
 
 - `list --filter` accepts any property a resource carries, not only the printed columns. (#90)
+- `ssh --no-guess-user` tries only the user given as `USER@` or derived from the image,
+  instead of falling back to the default login users. (#94, thanks @codeafridi)
+- `list instances` shows the platform AWS reports for the instance (`Linux/UNIX`,
+  `Windows`, ...) in an `OS` column. (#95, thanks @codeafridi)
 
 ### Changed
 
