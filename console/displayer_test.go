@@ -1115,7 +1115,7 @@ func TestFilterOnPropertyThatIsNotAColumn(t *testing.T) {
 			}
 			for _, want := range []string{
 				"Invalid filter key 'Nosuchkey'",
-				"Expecting any of: ID, AvailabilityZone, Name, State, Type, Platform, PublicIP, PrivateIP, Launched, KeyPair, or any other known property name",
+				"Expecting any of: ID, AvailabilityZone, Name, State, Type, PublicIP, PrivateIP, Launched, KeyPair, Platform, or any other known property name",
 				"case insensitive",
 			} {
 				if !strings.Contains(err.Error(), want) {
